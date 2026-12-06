@@ -18,15 +18,19 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_KEY: ${{ secrets.SSH_KEY }}
+          VPS_HOST_KEY_FINGERPRINT: ${{ secrets.VPS_HOST_KEY_FINGERPRINT }}
+
         run: |
           set -euo pipefail
 
           echo "1. Kiem tra Secrets"
 
-          test -n "$SSH_HOST"
-          test -n "$SSH_USER"
-          test -n "$SSH_PORT"
-          test -n "$SSH_KEY"
+          for name in SSH_HOST SSH_USER SSH_PORT SSH_KEY VPS_HOST_KEY_FINGERPRINT; do
+            if [ -z "${!name:-}" ]; then
+              echo "ERROR: Secret $name dang trong hoac chua duoc tao"
+              exit 1
+            fi
+          done
 
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
@@ -36,19 +40,30 @@ jobs:
 
           echo "2. Lay SSH Host Key"
 
-          ssh-keyscan -p "$SSH_PORT" -t ed25519 "$SSH_HOST" \
+          ssh-keyscan -T 10 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" \
             > ~/.ssh/known_hosts 2>/dev/null
 
-          test -s ~/.ssh/known_hosts
+          if [ ! -s ~/.ssh/known_hosts ]; then
+            echo "ERROR: Khong lay duoc SSH Host Key"
+            exit 1
+          fi
 
-          echo "3. Xac minh fingerprint"
+          awk '$2=="ssh-ed25519" {print $2, $3; exit}' \
+            ~/.ssh/known_hosts > /tmp/vps_host_key.pub
 
-          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 \
-            | awk '{print $2}' | head -n1)
+          if [ ! -s /tmp/vps_host_key.pub ]; then
+            echo "ERROR: Khong tim thay ED25519 Host Key"
+            exit 1
+          fi
 
-          EXPECTED="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E"
+          echo "3. Tinh fingerprint"
+
+          ACTUAL=$(ssh-keygen -lf /tmp/vps_host_key.pub -E sha256 | awk '{print $2}')
+
+          EXPECTED="$VPS_HOST_KEY_FINGERPRINT"
 
           echo "Fingerprint nhan duoc: $ACTUAL"
+          echo "Fingerprint mong doi: $EXPECTED"
 
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "ERROR: VPS fingerprint khong khop"
@@ -63,6 +78,7 @@ jobs:
             -p "$SSH_PORT" \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
             -o BatchMode=yes \
             "$SSH_USER@$SSH_HOST" \
             'echo "SSH_OK"; whoami; hostname; test -d /home/sbodyca/domains/sbodyacademy.com/public_html && echo "WEB_PATH_OK"'
