@@ -1,0 +1,46 @@
+
+name: Kiem tra ket noi SSH VPS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra-ssh:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Cai dat SSH va xac minh VPS
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" \
+            > ~/.ssh/known_hosts 2>/dev/null
+
+          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 \
+            | awk '$2=="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E" {print $2}')
+
+          if [ -z "$ACTUAL" ]; then
+            echo "Loi: Dấu vân tay VPS không khớp."
+            exit 1
+          fi
+
+          ssh -i ~/.ssh/deploy_key \
+            -p "$SSH_PORT" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            'echo "SSH_OK"; whoami; hostname; test -d /home/sbodyca/domains/sbodyacademy.com/public_html && echo "WEB_PATH_OK"'
