@@ -1,5 +1,5 @@
 # SBODY - Tu dua web len mang khi nhanh main thay doi
-# Nhanh "main" -> web that. Nhanh "thu" -> thu muc xem thu (neu Nam cai PREVIEW_PATH).
+# Nhanh "main" -> web that. Nhanh "thu" -> thu muc xem thu (neu Nam cai PREVIEW_PAT).
 name: Dua web len mang
 
 on:
