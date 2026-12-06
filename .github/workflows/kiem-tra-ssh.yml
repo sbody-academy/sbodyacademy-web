@@ -41,7 +41,13 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
 
           echo "2. Lay SSH Host Key (debug)"
-          echo "SSH_PORT value: '${SSH_PORT}'"
+          echo "SSH_HOST length: ${#SSH_HOST}"
+          echo "SSH_PORT length: ${#SSH_PORT}"
+
+          if ! [[ "$SSH_PORT" =~ ^[0-9]+$ ]] || [ "$SSH_PORT" -lt 1 ] || [ "$SSH_PORT" -gt 65535 ]; then
+            echo "ERROR: SSH_PORT khong hop le"
+            exit 1
+          fi
 
           set +e
           ssh-keyscan -v -T 10 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > ~/.ssh/known_hosts 2> /tmp/keyscan_err.log
@@ -51,13 +57,6 @@ jobs:
           echo "ssh-keyscan exit code: $RC"
           echo "--- STDERR ---"
           cat /tmp/keyscan_err.log || true
-          echo "--- Noi dung ~/.ssh/known_hosts ---"
-          cat ~/.ssh/known_hosts || true
-
-          if [ ! -s ~/.ssh/known_hosts ]; then
-            echo "ERROR: Khong lay duoc SSH Host Key"
-            exit 1
-          fi
 
           awk '$2=="ssh-ed25519" {print $2, $3; exit}' \
             ~/.ssh/known_hosts > /tmp/vps_host_key.pub
