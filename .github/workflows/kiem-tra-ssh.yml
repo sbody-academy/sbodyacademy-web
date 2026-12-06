@@ -27,13 +27,16 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
-          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" \
+          ssh-keyscan -p "$SSH_PORT" -t ed25519 "$SSH_HOST" \
             > ~/.ssh/known_hosts 2>/dev/null
-
-          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 \
-            | awk '$2=="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E" {print $2}')
-
-          if [ -z "$ACTUAL" ]; then
+          
+          ACTUAL=$(ssh-keygen -lf \
+            <(awk '{print $2, $3}' ~/.ssh/known_hosts) \
+            -E sha256 | awk '{print $2}')
+          
+          EXPECTED="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E"
+          
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "Loi: Dấu vân tay VPS không khớp."
             exit 1
           fi
