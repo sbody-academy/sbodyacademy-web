@@ -21,25 +21,43 @@ jobs:
         run: |
           set -euo pipefail
 
+          echo "1. Kiem tra Secrets"
+
+          test -n "$SSH_HOST"
+          test -n "$SSH_USER"
+          test -n "$SSH_PORT"
+          test -n "$SSH_KEY"
+
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
+          echo "2. Lay SSH Host Key"
+
           ssh-keyscan -p "$SSH_PORT" -t ed25519 "$SSH_HOST" \
             > ~/.ssh/known_hosts 2>/dev/null
 
-          ACTUAL=$(ssh-keygen -lf \
-            <(awk '{print $2, $3}' ~/.ssh/known_hosts) \
-            -E sha256 | awk '{print $2}')
+          test -s ~/.ssh/known_hosts
+
+          echo "3. Xac minh fingerprint"
+
+          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 \
+            | awk '{print $2}' | head -n1)
 
           EXPECTED="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E"
 
+          echo "Fingerprint nhan duoc: $ACTUAL"
+
           if [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "Loi: Dấu vân tay VPS không khớp."
+            echo "ERROR: VPS fingerprint khong khop"
             exit 1
           fi
+
+          echo "Fingerprint OK"
+
+          echo "4. Kiem tra dang nhap SSH"
 
           ssh -i ~/.ssh/deploy_key \
             -p "$SSH_PORT" \
@@ -48,3 +66,5 @@ jobs:
             -o BatchMode=yes \
             "$SSH_USER@$SSH_HOST" \
             'echo "SSH_OK"; whoami; hostname; test -d /home/sbodyca/domains/sbodyacademy.com/public_html && echo "WEB_PATH_OK"'
+
+          echo "5. HOAN TAT KIEM TRA"
