@@ -1,0 +1,95 @@
+{
+  "id": "/",
+  "name": "SBODY Academy",
+  "short_name": "SBODY",
+  "description": "Sbody Academy – Đồng hành triệu gia đình khoẻ đẹp từ gốc.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "/?nguon=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2C4A3E",
+  "background_color": "#F7F2E7",
+  "categories": [
+    "health",
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Khảo sát lối sống",
+      "short_name": "Khảo sát",
+      "url": "/khao-sat/",
+      "icons": [
+        {
+          "src": "/assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Khu học viên",
+      "short_name": "Học viên",
+      "url": "/hoc-vien/",
+      "icons": [
+        {
+          "src": "/assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Đặt lịch chuyên gia",
+      "short_name": "Đặt lịch",
+      "url": "/dat-lich/",
+      "icons": [
+        {
+          "src": "/assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Thẻ thành viên",
+      "short_name": "Thành viên",
+      "url": "/thanh-vien/",
+      "icons": [
+        {
+          "src": "/assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

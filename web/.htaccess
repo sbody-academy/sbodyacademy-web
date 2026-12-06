@@ -1,0 +1,57 @@
+# ===== SBODY PWA – dán vào đầu file .htaccess ở thư mục gốc web =====
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|manifest\.webmanifest|pwa\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Service-Worker-Allowed "/"
+  </Files>
+</IfModule>
+# ===== hết phần PWA =====
+
+# SBODY Academy – cấu hình Apache cho sbodyacademy.com (đặt ở gốc public_html, tên file: .htaccess)
+# Thay cho _headers và _redirects (2 file đó chỉ dùng cho Cloudflare, trên hosting này không có tác dụng).
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Luôn dùng https và tên miền không có www
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://sbodyacademy.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.sbodyacademy\.com$ [NC]
+  RewriteRule ^ https://sbodyacademy.com%{REQUEST_URI} [R=301,L]
+  # Địa chỉ cũ
+  RewriteRule ^21-days/?$ https://sbodyacademy.com/21-ngay/ [R=301,L]
+  RewriteRule ^en/21-days/?$ https://sbodyacademy.com/en/21-ngay/ [R=301,L]
+  # Bản xem thử của khu đọc sách không dùng trên web thật
+  RewriteRule ^doc-sach/demo/ - [R=404,L]
+</IfModule>
+
+# Không bao giờ cho tải file sách gốc (.sbk)
+<FilesMatch "\.sbk$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+AddType image/webp .webp
+AddType application/pdf .pdf

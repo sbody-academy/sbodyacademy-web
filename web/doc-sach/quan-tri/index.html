@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị mã đọc sách | SBODY Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../sach.css">
+<style>.bkpick{border:0;padding:0;margin:4px 0 16px}.bkpick legend{font-weight:700;margin-bottom:6px}.bkpick .check{margin:6px 0}</style>
+<style>.bkgrp{display:grid;gap:0;margin-bottom:10px}.bkgrp>b{font-size:17px;margin:6px 0 8px;color:var(--green)}.bkgrp .check{margin:2px 0 10px}</style><!--pwa--><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SBODY"><script src="/pwa.js" defer></script><!--/pwa--></head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">SBODY <span>Academy</span></a>
+  <nav class="top-nav"><a href="../">Đọc sách</a><a href="./" aria-current="page">Quản trị</a></nav>
+</header>
+<main class="view adm">
+  <p class="eyebrow">Quản trị nội bộ</p>
+  <h1>Mã học viên <em>đọc sách</em></h1>
+
+  <section id="aLogin" class="card" style="max-width:560px">
+    <h2>Đăng nhập quản trị</h2>
+    <div class="field"><label for="aKey">Khoá quản trị</label><input id="aKey" type="password" autocomplete="off"></div>
+    <p class="err" id="aErr" hidden></p>
+    <button class="btn btn-gold" id="aGo" type="button">Vào trang quản trị</button>
+    <p class="demo" id="aDemo" hidden><b>Bản xem thử:</b> nhập khoá <b>demo</b>. Dữ liệu chỉ là mẫu, tải lại trang sẽ mất.</p>
+  </section>
+
+  <section id="aMain" hidden>
+    <div class="card" style="margin-bottom:22px">
+      <h2>Mở quyền cho một học&nbsp;viên</h2>
+      <div class="row">
+        <div class="field"><label for="nCode">Mã học viên (không bắt buộc)</label><input id="nCode" placeholder="Để trống: tự tạo"></div>
+        <div class="field"><label for="nPhone">Số điện thoại</label><input id="nPhone" inputmode="tel" placeholder="0912345678"></div>
+        <div class="field"><label for="nName">Họ tên</label><input id="nName" placeholder="Nguyễn Văn A"></div>
+        <div class="field"><label for="nUntil">Hạn đọc (bỏ trống = không hạn)</label><input id="nUntil" type="date"></div>
+      </div>
+      <fieldset class="bkpick"><legend>Sách được đọc</legend>
+        <p class="mini" style="margin:0 0 10px"><button class="btn btn-line btn-sm" type="button" id="nAll">Chọn tất cả</button> <button class="btn btn-line btn-sm" type="button" id="nNone">Bỏ chọn</button></p>
+        <div class="bkgrp"><b>Sách tiếng&nbsp;Việt</b>
+          <label class="check"><input type="checkbox" class="nBook" value="khoe-dep-tu-goc" checked><span>Khỏe đẹp từ gốc</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="an-thong-minh-tap-1"><span>Ăn thông minh – Sống dài lâu · Tập&nbsp;1</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="an-thong-minh-tap-2"><span>Ăn thông minh – Sống dài lâu · Tập&nbsp;2</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="an-thong-minh-tap-3"><span>Ăn thông minh – Sống dài lâu · Tập&nbsp;3</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="an-thong-minh-tap-4"><span>Ăn thông minh – Sống dài lâu · Tập&nbsp;4</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="101-mon-an-tre-hoa-khang-viem"><span>101 món ăn trẻ hoá – kháng viêm cùng&nbsp;SBODY</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-01-vi"><span>Sách nhỏ 01 · 10 món salad&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-02-vi"><span>Sách nhỏ 02 · 10 món bánh&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-03-vi"><span>Sách nhỏ 03 · 10 món đạm&nbsp;thực&nbsp;vật</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-04-vi"><span>Sách nhỏ 04 · 10 món gà&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-05-vi"><span>Sách nhỏ 05 · 10 món trứng&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-06-vi"><span>Sách nhỏ 06 · 10 món bò&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-07-vi"><span>Sách nhỏ 07 · 10 món heo&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-08-vi"><span>Sách nhỏ 08 · 10 món cá&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-09-vi"><span>Sách nhỏ 09 · 10 món hải&nbsp;sản&nbsp;healthy</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="sach-nho-10-vi"><span>Sách nhỏ 10 · 10 món rau&nbsp;healthy</span></label>
+        </div>
+        <div class="bkgrp"><b>Sách tiếng&nbsp;Anh</b>
+          <label class="check"><input type="checkbox" class="nBook" value="healthy-beautiful-from-the-root-en"><span>Healthy &amp; Beautiful from the&nbsp;Root</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="eat-smart-live-long-vol-1"><span>Eat Smart – Live Long · Volume&nbsp;1</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="eat-smart-live-long-vol-2"><span>Eat Smart – Live Long · Volume&nbsp;2</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="eat-smart-live-long-vol-3"><span>Eat Smart – Live Long · Volume&nbsp;3</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="eat-smart-live-long-vol-4"><span>Eat Smart – Live Long · Volume&nbsp;4</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="101-youthful-anti-inflammatory-recipes-en"><span>101 Youthful &amp; Anti-Inflammatory Recipes with&nbsp;SBODY</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-01-en"><span>Mini Book 01 · 10 healthy&nbsp;salads</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-02-en"><span>Mini Book 02 · 10 healthy&nbsp;bakes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-03-en"><span>Mini Book 03 · 10 healthy&nbsp;plant-protein dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-04-en"><span>Mini Book 04 · 10 healthy&nbsp;chicken dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-05-en"><span>Mini Book 05 · 10 healthy&nbsp;egg dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-06-en"><span>Mini Book 06 · 10 healthy&nbsp;beef dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-07-en"><span>Mini Book 07 · 10 healthy&nbsp;pork dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-08-en"><span>Mini Book 08 · 10 healthy&nbsp;fish dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-09-en"><span>Mini Book 09 · 10 healthy&nbsp;seafood dishes</span></label>
+          <label class="check"><input type="checkbox" class="nBook" value="mini-cookbook-10-en"><span>Mini Book 10 · 10 healthy&nbsp;vegetable dishes</span></label>
+        </div>
+      </fieldset>
+      <button class="btn btn-gold btn-sm" id="nSave" type="button">Lưu và mở quyền</button>
+    </div>
+
+    <details class="card" style="margin-bottom:22px">
+      <summary style="font-weight:700;cursor:pointer;font-size:18px">Nhập nhiều học viên một lần (dán từ Google Sheet)</summary>
+      <p class="mini">Học viên chỉ cần nhập số điện thoại để đọc sách. Cột Mã học viên có thể để trống, hệ thống tự tạo. Mỗi dòng: <b>Mã học viên, Số điện thoại, Họ tên, Hạn đọc (năm-tháng-ngày, có thể bỏ trống), Sách</b>. Cột Sách ghi mã sách, nhiều mã nối bằng dấu <b>+</b>: <b>VI</b> = Khỏe đẹp từ gốc tiếng Việt; <b>EN</b> = bản tiếng Anh; <b>ATM</b> = cả 4 tập Ăn thông minh (hoặc <b>ATM1</b>…<b>ATM4</b> từng tập); <b>ESL</b> = bộ Eat Smart tiếng Anh (hoặc <b>ESL1</b>…<b>ESL4</b> từng tập); <b>MON101</b> = 101 món ăn tiếng Việt; <b>REC101</b> = 101 Recipes tiếng Anh; <b>SACHNHO</b> = Bộ sách nhỏ 10 cuốn tiếng Việt; <b>MINI</b> = 10 cuốn mini tiếng Anh; <b>NAUAN</b> = cả 2 cuốn 101 món và 20 cuốn sách nhỏ; <b>TATCA</b> = tất cả sách. Bỏ trống là Khỏe đẹp từ gốc tiếng&nbsp;Việt. Chép từ Google Sheet dán vào đây được (cột cách nhau bằng phím Tab).</p>
+      <textarea id="bulk" placeholder="SB21123456	0912345678	Nguyễn Văn A&#10;SB21654321	0987654321	Trần Thị B	2027-12-31	VI+ATM"></textarea>
+      <button class="btn btn-gold btn-sm" id="bulkSave" type="button" style="margin-top:12px">Nhập danh sách</button>
+    </details>
+
+    <div class="card">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h2 style="margin:0">Danh sách <span id="cnt" class="mini"></span></h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="q" placeholder="Tìm mã, tên, SĐT" style="min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font:500 16px var(--sans)"><button class="btn btn-line btn-sm" id="csv" type="button">Tải danh sách CSV</button></div>
+      </div>
+      <div class="tblwrap"><table><thead><tr><th>Mã</th><th>Học viên</th><th>Trạng thái</th><th>Thiết bị</th><th>Lần mở gần nhất</th><th>Thao tác</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>window.SACH_DEMO = false;</script>
+<script src="admin.js"></script>
+</body>
+</html>

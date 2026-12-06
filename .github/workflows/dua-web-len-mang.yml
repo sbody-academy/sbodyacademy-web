@@ -1,0 +1,88 @@
+# SBODY - Tu dua web len mang khi nhanh main thay doi
+# Nhanh "main" -> web that. Nhanh "thu" -> thu muc xem thu (neu Nam cai PREVIEW_PATH).
+name: Dua web len mang
+
+on:
+  push:
+    branches: [main, thu]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem tra loi cu phap PHP va JS
+        run: |
+          set -e
+          if find web -name '*.php' | grep -q .; then
+            sudo apt-get -qq update && sudo apt-get -qq install -y php-cli >/dev/null
+            find web -name '*.php' -print0 | xargs -0 -n1 php -l
+          fi
+          find web -name '*.js' ! -name 'config.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Chan file bi mat lot vao kho code
+        run: |
+          set -e
+          BAD=$(git ls-files | grep -E '(^|/)(config\.js|\.env)$|^web/p/|^web/api/' || true)
+          if [ -n "$BAD" ]; then echo "Co file khong duoc phep dua len GitHub:"; echo "$BAD"; exit 1; fi
+
+  dua-len-may-chu:
+    needs: kiem-tra
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chon thu muc dich
+        id: dich
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            echo "path=${{ secrets.WEB_PATH }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=${{ secrets.PREVIEW_PATH }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bo qua neu chua cai thu muc xem thu
+        if: steps.dich.outputs.path == ''
+        run: echo "Chua cai PREVIEW_PATH, bo qua nhanh thu." 
+      - name: Nap khoa SSH
+        if: steps.dich.outputs.path != ''
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${{ secrets.SSH_PORT || 22 }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Sao luu ban dang chay tren may chu
+        if: steps.dich.outputs.path != ''
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${{ secrets.SSH_PORT || 22 }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "mkdir -p ~/sbody-sao-luu && tar -czf ~/sbody-sao-luu/web-\$(date +%Y%m%d-%H%M%S).tgz -C '${{ steps.dich.outputs.path }}' . && ls -1t ~/sbody-sao-luu/*.tgz | tail -n +16 | xargs -r rm -f"
+      - name: Dua file moi len (giu nguyen file cau hinh va du lieu tren may chu)
+        if: steps.dich.outputs.path != ''
+        run: |
+          rsync -az --delete-after \
+            --exclude 'config.js' --exclude 'en/config.js' \
+            --exclude 'p/' --exclude 'api/' --exclude '.env' \
+            --exclude 'du-lieu-og/' --exclude '.well-known/' \
+            -e "ssh -i ~/.ssh/id_deploy -p ${{ secrets.SSH_PORT || 22 }}" \
+            web/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ steps.dich.outputs.path }}/"
+      - name: Xoa bo nho dem Cloudflare (neu Nam cai)
+        if: steps.dich.outputs.path != '' && github.ref_name == 'main'
+        env:
+          CF_ZONE: ${{ secrets.CF_ZONE_ID }}
+          CF_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -n "$CF_ZONE" ] && [ -n "$CF_TOKEN" ]; then
+            curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE/purge_cache" \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}' | grep -q '"success":true' && echo "Da xoa bo nho dem"
+          else
+            echo "Chua cai Cloudflare, bo qua."
+          fi
+      - name: Kiem tra web con chay
+        if: steps.dich.outputs.path != '' && github.ref_name == 'main'
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://sbodyacademy.com/)
+          echo "Trang chu tra ve $code"; [ "$code" = "200" ]

@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Disallow: /chia-se/
+Disallow: /diem/
+Disallow: /kich-hoat/
+Disallow: /hoc-vien/
+Disallow: /vi-diem/
+Disallow: /chung-nhan/
+Disallow: /quan-tri/
+Disallow: /so-sanh/
+Disallow: /ke-hoach/
+Disallow: /ke-hoach-cua-toi/
+Disallow: /en/chia-se/
+Disallow: /en/diem/
+Disallow: /en/kich-hoat/
+Disallow: /en/hoc-vien/
+Disallow: /en/vi-diem/
+Disallow: /en/chung-nhan/
+Disallow: /en/quan-tri/
+Disallow: /en/so-sanh/
+Disallow: /en/ke-hoach/
+Disallow: /en/ke-hoach-cua-toi/
+Disallow: /nhat-ky/
+
+Sitemap: https://sbodyacademy.com/sitemap.xml

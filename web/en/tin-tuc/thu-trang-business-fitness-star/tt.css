@@ -1,0 +1,38 @@
+/* Bài: Ms Thu Trang - Business Fitness Star 2026 */
+.nw{white-space:nowrap}
+.tt-art .ut-hero img{border-radius:20px;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.tt-vid{background:var(--green-d);border-radius:24px;padding:22px;margin:26px 0 30px;display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;align-items:center}
+.tt-vid video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.tt-vid small{display:inline-block;font-size:13px;letter-spacing:3px;font-weight:700;color:var(--green-d);background:#F3D28F;border-radius:30px;padding:4px 14px}
+.tt-vid h2{font-family:var(--serif);font-size:clamp(28px,4vw,38px);line-height:1.15;color:#F3D28F;margin:12px 0 10px}
+.tt-vid p{color:#E8F0EE;font-size:17px;margin:0 0 10px}
+.tt-vid ul{color:#E8F0EE;font-size:16px;margin:0;padding-left:20px}
+.tt-vid li{margin:4px 0}
+.tt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.tt-facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tt-facts b{display:block;color:var(--coral);font-size:24px;font-weight:800;line-height:1.1;margin-bottom:4px}
+.tt-facts span{display:block;font-size:15.5px;line-height:1.5}
+.tt-list{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 38px;margin:0 0 16px}
+.tt-list li{margin:4px 0}
+.tt-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tt-tl div{border-top:4px solid var(--gold-d);background:#fff;border-radius:0 0 12px 12px;padding:12px 12px 10px;box-shadow:0 1px 0 var(--line)}
+.tt-tl b{display:block;font-size:19px;color:var(--green-d)}
+.tt-tl span{display:block;font-size:15px;line-height:1.45}
+.tt-tl div.bad{border-top-color:var(--coral)}
+.tt-gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 18px}
+.tt-gal figure{margin:0}
+.tt-gal img{width:100%;height:auto;border-radius:16px;display:block}
+.tt-gal figcaption{font-size:14.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.45}
+.tt-ev{background:var(--green-l);border-radius:14px;padding:14px 18px;font-size:16.5px;margin:6px 0 18px}
+@media(max-width:760px){
+ .tt-vid{grid-template-columns:1fr;padding:16px}
+ .tt-vid video{max-width:360px;margin:0 auto}
+ .tt-facts,.tt-tl{grid-template-columns:1fr 1fr}
+ .tt-art .ut-hero{max-width:320px}
+}
+.tt-art .ut-stats>div{min-width:0}
+.tt-art .td-after b{font-size:22px;overflow-wrap:anywhere}
+@media(max-width:760px){.tt-art .ut-stat b{font-size:24px;overflow-wrap:anywhere}}
+.ut-stat b span,.td-after b span{font-size:inherit!important;line-height:inherit;display:inline!important;color:inherit}
+.tt-gal img{aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
+@media(max-width:760px){.tt-art .ut-stat b{font-size:21px;overflow-wrap:normal;letter-spacing:-.3px}.tt-art .ut-stat{padding:14px 12px}}

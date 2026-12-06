@@ -1,0 +1,14 @@
+# Khong bao gio dua len GitHub
+config.js
+en/config.js
+web/config.js
+web/en/config.js
+web/p/
+web/api/
+.env
+*.env
+web/du-lieu-og/
+node_modules/
+.DS_Store
+*.tgz
+*.zip

@@ -1,0 +1,79 @@
+/* Bài: Chóng mặt, đau nửa đầu và cân nặng */
+.nw{white-space:nowrap}
+.td-parts3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 22px}
+.td-parts3 div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px}
+.td-parts3 b{display:block;color:var(--green-d);font-size:18px;margin-bottom:4px}
+.td-parts3 small{display:inline-block;font-weight:700;font-size:13px;letter-spacing:1.5px;color:var(--coral);margin-bottom:4px}
+.td-parts3 span{display:block;font-size:16px;line-height:1.55;color:#3d3a33}
+.td-causes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.td-causes div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.td-causes div.warn{background:var(--coral-l);border-color:#F3C9BA}
+.td-causes b{display:block;color:var(--green-d);font-size:17px;margin-bottom:2px}
+.td-causes span{display:block;font-size:16px;line-height:1.5}
+.td-why{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.td-why div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold-d);border-radius:14px;padding:14px 16px}
+.td-why b{display:block;color:var(--green-d);font-size:18px;margin-bottom:4px}
+.td-why span{display:block;font-size:16px;line-height:1.55}
+/* Câu chuyện */
+.td-story{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;margin:44px 0 20px}
+.td-story-tag{display:inline-block;font-size:13px;letter-spacing:3px;font-weight:700;color:#fff;background:var(--gold-d);border-radius:30px;padding:4px 14px}
+.td-story h2{font-family:var(--serif);font-size:clamp(32px,4.6vw,44px);line-height:1.12;color:var(--green-d);margin:10px 0 18px}
+.td-story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.td-photo{margin:0}
+.td-photo img{width:100%;height:auto;border-radius:16px}
+.td-photo figcaption{font-size:15px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.td-story p{margin:0 0 14px}
+.td-before{background:var(--coral-l);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.td-before small,.td-after small{display:block;font-size:13px;letter-spacing:2px;font-weight:700;margin-bottom:4px}
+.td-before small{color:#B94E33}
+.td-after{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0 18px}
+.td-after div{background:var(--teal);color:#E8F0EE;border-radius:14px;padding:14px 12px;text-align:center}
+.td-after b{display:block;font-size:26px;line-height:1.05;color:#F3D28F;font-weight:800;margin-bottom:6px}
+.td-after span{display:block;font-size:14.5px;line-height:1.4}
+.td-caution{font-size:16px;background:var(--green-l);border-radius:12px;padding:14px 16px;margin:6px 0 0}
+/* Giải pháp */
+.td-wide{margin:8px 0 18px}
+.td-wide img{width:100%;height:auto;border-radius:18px}
+.td-wide figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+.td-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 24px}
+.td-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 12px}
+.td-step h3{display:flex;gap:12px;align-items:baseline;font-size:19px;line-height:1.35;color:var(--green-d);margin:0 0 8px}
+.td-step h3 i{font-style:normal;flex:none;font-size:30px;font-weight:800;color:var(--coral);line-height:1}
+.td-step p{font-size:17px;margin:0 0 8px}
+.td-step.full{grid-column:1/-1}
+.td-end{max-width:760px;margin:30px auto 0}
+.td-end h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,40px);color:var(--green-d);margin:0 0 10px;text-align:center}
+.td-end p{margin:0 0 14px}
+.td-sign{font-family:var(--serif);font-size:26px;color:var(--gold-d);text-align:right;margin:0}
+@media(max-width:760px){
+  .td-parts3,.td-causes,.td-why,.td-steps,.td-story-grid{grid-template-columns:1fr}
+  .td-after{grid-template-columns:1fr 1fr}
+  .td-after div:last-child{grid-column:1/-1}
+  .td-story{padding:20px 16px}
+  .td-photo{max-width:420px;margin:0 auto}
+}
+.td-after b span{font-size:inherit;line-height:inherit;display:inline}
+.td-after div:last-child b{font-size:21px}
+.td-wide{max-width:620px;margin-left:auto;margin-right:auto}
+/* Chỉ số cơ thể */
+.td-bio{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
+.td-bio h3{font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--green-d);margin:0}
+.td-bio-sub{font-size:15px;color:var(--muted);margin:4px 0 14px!important}
+.td-bio-age{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--green-d);color:#E8F0EE;border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.td-bio-age b{font-size:46px;line-height:1;color:#F3D28F;font-weight:800}
+.td-bio-age span{flex:1;min-width:160px;font-size:17px}
+.td-bio-age em,.td-bio-grid em{font-style:normal;font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px}
+.td-bio-age em{background:#F3D28F;color:var(--green-d)}
+.td-bio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.td-bio-grid div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.td-bio-grid span{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.td-bio-grid b{display:block;font-size:22px;color:var(--green-d);line-height:1.3;margin:2px 0 4px;white-space:nowrap}
+.td-bio-grid em{display:inline-block;background:var(--green-l);color:var(--green)}
+.td-bio-grid .lo{background:#FFF7E8;border-color:#EBD7AE}
+.td-bio-grid .lo em{background:#F6E3BC;color:var(--gold-dd)}
+.td-bio-next{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center;margin-top:16px}
+.td-bio-next h4{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dd);margin:0 0 8px}
+.td-bio-grid.two{grid-template-columns:1fr 1fr}
+.td-bio-next p{font-size:16px;margin:0!important}
+.td-bio-note{font-size:14px;color:var(--muted);margin:12px 0 0!important}
+@media(max-width:760px){.td-bio-grid{grid-template-columns:1fr 1fr}.td-bio-next{grid-template-columns:1fr}.td-bio{padding:16px 14px}}

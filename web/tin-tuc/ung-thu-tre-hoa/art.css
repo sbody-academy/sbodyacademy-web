@@ -1,0 +1,90 @@
+/* Bài phân tích chuyên sâu: Ung thư đang trẻ hoá */
+:root{--teal:#163A35;--teal-l:#E8F0EE;--coral:#E9785A;--coral-l:#FDEDE7}
+body{text-wrap:pretty}
+h1,h2,h3,.ut-lead{text-wrap:balance}
+.ut{max-width:860px;margin:0 auto;padding:26px 0 56px}
+.ut .tt-back{margin-bottom:10px}
+.ut-lang{float:right;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid var(--green);border-radius:30px;padding:5px 14px;margin-top:-2px;background:#fff}
+/* Mở đầu */
+.ut-head{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center;margin:14px 0 8px}
+.ut-head h1{font-family:var(--serif);font-size:clamp(36px,5.4vw,54px);line-height:1.1;color:var(--green-d);margin:6px 0 14px}
+.ut-lead{font-size:20px;line-height:1.6;color:#3d3a33;margin:0 0 18px;font-weight:500}
+.ut-by{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:14px}
+.ut-by b{display:block;color:var(--green-d);font-size:17px}
+.ut-by span{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+.ut-hero{margin:0}
+.ut-hero img{width:100%;height:auto;border-radius:50%;box-shadow:0 18px 40px rgba(22,58,53,.18)}
+.ut-hero figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+/* Thẻ số liệu */
+.ut-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 30px}
+.ut-stat{background:var(--teal);color:#E8F0EE;border-radius:16px;padding:18px 16px 16px}
+.ut-stat b{display:block;font-family:var(--sans);font-size:34px;letter-spacing:-.5px;line-height:1;color:#F6A88F;margin-bottom:8px;font-weight:800}
+.ut-stat span{font-size:15px;line-height:1.45;display:block}
+.ut-body{max-width:760px;margin:0 auto}
+.ut-body p{margin:0 0 16px}
+.ut-drop:first-letter{font-family:var(--serif);float:left;font-size:72px;line-height:.85;padding:6px 10px 0 0;color:var(--coral);font-weight:700}
+/* Phần */
+.ut-part{text-align:center;margin:48px 0 22px}
+.ut-part small{display:inline-block;font-size:13px;letter-spacing:3px;font-weight:700;color:#fff;background:var(--coral);border-radius:30px;padding:4px 14px}
+.ut-part h2{font-family:var(--serif);font-size:clamp(32px,4.6vw,44px);line-height:1.15;color:var(--green-d);margin:10px 0 6px}
+.ut-part p{max-width:680px;margin:0 auto;color:#3d3a33}
+/* Nguyên nhân */
+.ut-cause{display:grid;grid-template-columns:190px 1fr;gap:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 20px}
+.ut-cause-side{text-align:center}
+.ut-num{font-family:var(--sans);font-size:44px;line-height:1;font-weight:700;color:var(--coral);display:block;margin-bottom:10px}
+.ut-cause-side img{width:100%;height:auto;border-radius:14px}
+.ut-cause h3{font-size:23px;line-height:1.35;color:var(--green-d);margin:2px 0 10px}
+.ut-cause p{margin:0 0 12px}
+.ut-cause ul{padding-left:22px;margin:0 0 12px}.ut-cause li{margin:0 0 7px}
+.ut-bar{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:12px 0 8px;font-weight:700;color:#fff;font-size:16px}
+.ut-bar div{display:flex;align-items:center;justify-content:center}
+.ut-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted);margin:0 0 14px}
+.ut-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ut-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ut-mini div{background:var(--coral-l);border-radius:12px;padding:12px 14px}
+.ut-mini b{display:block;font-family:var(--sans);font-weight:800;font-size:26px;margin-bottom:4px;line-height:1.05;color:#B94E33}
+.ut-mini span{font-size:15px;line-height:1.45;display:block}
+.ut-ev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ut-ev div{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--cream)}
+.ut-ev small{display:inline-block;font-size:12px;letter-spacing:1.5px;font-weight:700;border-radius:20px;padding:2px 10px;color:#fff;margin-bottom:6px}
+.ut-ev b{display:block;color:var(--green-d);font-size:17px;margin-bottom:4px}
+.ut-ev span{display:block;font-size:15px;line-height:1.5}
+.lv1{background:#B23A2A}.lv2{background:#D0703C}.lv3{background:#B8882A}.lv4{background:#6E685C}
+/* Trích dẫn */
+.ut-quote{background:var(--teal);color:#fff;border-radius:22px;padding:30px 30px 26px;margin:38px 0;text-align:center}
+.ut-quote img{width:54px;height:auto;margin:0 auto 10px}
+.ut-quote p{font-family:var(--serif);font-size:clamp(26px,3.6vw,34px);line-height:1.3;margin:0 0 12px;color:#FBF3E6}
+.ut-quote cite{font-style:normal;font-weight:700;letter-spacing:2px;font-size:14px;color:#F6A88F}
+/* Trụ cột */
+.ut-pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.ut-pil{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 10px}
+.ut-pil-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ut-pil-h img{width:52px;height:52px;flex:none}
+.ut-pil h3{font-size:20px;line-height:1.3;color:var(--green-d);margin:0}
+.ut-pil p{font-size:17px;margin:0 0 10px;color:#3d3a33}
+.ut-pil ul,.ut-pil ol{padding-left:22px;margin:0 0 10px;font-size:17px}.ut-pil li{margin:0 0 6px}
+/* Tầm soát */
+.ut-screen{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;background:var(--green-l);border-radius:20px;padding:26px;margin:28px 0}
+.ut-screen small{font-size:13px;letter-spacing:2.5px;font-weight:700;color:var(--coral)}
+.ut-screen h3{font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--green-d);margin:6px 0 10px}
+.ut-screen p{margin:0;font-size:17px}
+.ut-screen ul{list-style:none;padding:0;margin:0}
+.ut-screen li{position:relative;padding:0 0 10px 22px;font-size:17px;line-height:1.55}
+.ut-screen li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.ut .tt-src ol{columns:2;column-gap:28px}
+.ut .tt-src li{break-inside:avoid}
+@media(max-width:760px){
+  .ut-head{grid-template-columns:1fr;gap:18px}
+  .ut-hero{order:-1;max-width:260px;margin:0 auto}
+  .ut-stats{grid-template-columns:1fr 1fr}
+  .ut-stat b{font-size:30px}
+  .ut-cause{grid-template-columns:1fr;padding:20px}
+  .ut-cause-side{display:flex;align-items:center;gap:14px;text-align:left}
+  .ut-cause-side img{width:120px}
+  .ut-num{margin:0}
+  .ut-mini,.ut-ev,.ut-pillars,.ut-screen{grid-template-columns:1fr}
+  .ut .tt-src ol{columns:1}
+  .ut-lang{float:none;display:inline-block;margin:0 0 6px 10px}
+}
+
+.ut h1,.ut h2,.ut-quote p{font-variant-numeric:lining-nums}

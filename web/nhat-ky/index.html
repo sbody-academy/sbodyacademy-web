@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhật ký dinh dưỡng – Khu học viên | SBODY Academy</title>
+<meta name="robots" content="noindex">
+<script src="/config.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>.nk-live .demo-bar{display:none}</style>
+<script>if(window.SB_LIVE&&window.SB_SHEET_URL)document.documentElement.classList.add("nk-live")</script>
+<!--pwa--><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SBODY"><script src="/pwa.js" defer></script><!--/pwa--><style>.slTot{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px;padding:6px 0}.slTot .muted{font-size:14px}</style>
+</head>
+<body>
+<div class="demo-bar">Bản chạy thử · Dữ&nbsp;liệu&nbsp;mẫu · Kết&nbsp;quả&nbsp;AI là&nbsp;minh&nbsp;hoạ</div>
+<header class="top">
+  <img src="img/logo-gold.webp" alt="SBODY Academy" class="logo">
+  <div class="top-t">
+    <b>Khu học viên</b>
+    <span id="dayLbl">Ngày 5/21</span>
+  </div>
+  <button class="mode" id="modeBtn" type="button">Màn hình Coach</button>
+</header>
+<main id="view"></main>
+<nav class="tabs" id="tabs">
+  <button data-t="homnay" class="on" type="button"><i>◷</i>Hôm nay</button>
+  <button data-t="bua" type="button"><i>◉</i>Bữa ăn</button>
+  <button data-t="tiendo" type="button"><i>↗</i>Tiến độ</button>
+  <button data-t="coach" type="button"><i>✉</i>Hỏi coach<em id="badge" hidden>1</em></button>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheetIn"></div></div>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="app.js?v=0612r"></script>
+<script src="muc-tieu.js?v=0612r"></script>
+<script src="tong-ket.js?v=0612r"></script>
+<script src="live.js?v=0612r"></script>
+<script src="bua-don-gian.js?v=0612r"></script>
+<script src="hoi-bua.js?v=0612r"></script>
+<script src="bai-tap.js?v=0612r" defer></script>
+</body>
+</html>

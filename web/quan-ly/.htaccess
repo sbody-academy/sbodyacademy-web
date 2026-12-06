@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(?!tai-len\.php$).*">
+  Require all denied
+</FilesMatch>
