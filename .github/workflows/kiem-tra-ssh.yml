@@ -40,6 +40,13 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
+          echo "Kiểm tra kết nối TCP tới $SSH_HOST:$SSH_PORT"
+          if timeout 10 bash -c "</dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+            echo "TCP_PORT_OPEN"
+          else
+            echo "TCP_PORT_BLOCKED_OR_TIMEOUT"
+          fi
+          
           echo "2. Lay SSH Host Key (debug)"
 
           set +e
