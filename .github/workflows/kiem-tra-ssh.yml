@@ -41,11 +41,26 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
 
           echo "2. Lay SSH Host Key (debug)"
-          echo "SSH_HOST length: ${#SSH_HOST}"
-          echo "SSH_PORT length: ${#SSH_PORT}"
 
-          if ! [[ "$SSH_PORT" =~ ^[0-9]+$ ]] || [ "$SSH_PORT" -lt 1 ] || [ "$SSH_PORT" -gt 65535 ]; then
-            echo "ERROR: SSH_PORT khong hop le"
+          set +e
+          ssh-keyscan -v -T 10 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > ~/.ssh/known_hosts 2> /tmp/err_ed25519.log
+          RC1=$?
+          ssh-keyscan -v -T 10 -p "$SSH_PORT" "$SSH_HOST" > /tmp/all_keys.txt 2> /tmp/err_all.log
+          RC2=$?
+          set -e
+
+          echo "RC ed25519: $RC1 | RC all: $RC2"
+          echo "--- known_hosts (ed25519) ---"
+          cat ~/.ssh/known_hosts || true
+          echo "--- all_keys.txt ---"
+          cat /tmp/all_keys.txt || true
+          echo "--- err_ed25519.log ---"
+          cat /tmp/err_ed25519.log || true
+          echo "--- err_all.log ---"
+          cat /tmp/err_all.log || true
+
+          if [ ! -s ~/.ssh/known_hosts ]; then
+            echo "ERROR: Khong tim thay ED25519 Host Key"
             exit 1
           fi
 
