@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Cai dat SSH va xac minh VPS
+      - name: Kiem tra SSH VPS
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -29,13 +29,13 @@ jobs:
 
           ssh-keyscan -p "$SSH_PORT" -t ed25519 "$SSH_HOST" \
             > ~/.ssh/known_hosts 2>/dev/null
-          
+
           ACTUAL=$(ssh-keygen -lf \
             <(awk '{print $2, $3}' ~/.ssh/known_hosts) \
             -E sha256 | awk '{print $2}')
-          
+
           EXPECTED="SHA256:BKH7up+aiqanEMx/5jqQJQykcG4RkFPG27AXIMfvo0E"
-          
+
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "Loi: Dấu vân tay VPS không khớp."
             exit 1
@@ -45,5 +45,6 @@ jobs:
             -p "$SSH_PORT" \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
             "$SSH_USER@$SSH_HOST" \
             'echo "SSH_OK"; whoami; hostname; test -d /home/sbodyca/domains/sbodyacademy.com/public_html && echo "WEB_PATH_OK"'
